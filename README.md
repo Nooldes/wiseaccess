@@ -4,6 +4,17 @@ WiseAccess is a TLS certificate monitoring tool for security teams. It uses a br
 
 The tool runs in the background so employees are not interrupted. Scans are collected and sent to the central dashboard for admin review.
 
+![Dashboard screenshot](docs/screenshots/dashboard.png)
+ 
+## My Role
+**UI/UX Designer & Frontend Contributor**
+ 
+- Designed the product's UI and user flows: admin dashboard, login, settings, and the visual system for certificate status categories
+- Created wireframes and high-fidelity mockups in Figma
+- Contributed to the React frontend, implementing parts of settings and dashboard from my designs
+- Worked with the developers to make sure the UI matched the backend API and the extension's scan data
+
+
 ## How It Works
 
 1. A **browser extension** runs on employee machines (Chrome, Edge, Brave, Vivaldi).
