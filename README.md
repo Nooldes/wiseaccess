@@ -28,8 +28,9 @@ Figma designs alongside the final build.
 | ![](docs/screenshots/connected_devices_design.png) | ![](docs/screenshots/connected_devices_live.png) |
 
 **Website certificate card**
-
-![](docs/screenshots/website_card_design.png)
+| Figma | Final build |
+|---|---|
+| ![](docs/screenshots/website_card_design.png) | ![](docs/screenshots/website_card_live.png) |
 
 ## How It Works
 1. A **browser extension** (Manifest V3) runs on employee machines (Chrome, Edge, Brave, Vivaldi).
