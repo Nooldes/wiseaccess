@@ -19,7 +19,7 @@ export default defineConfig({
   // REF: https://vite.dev/config/server-options.html#server-proxy
   server: {
 	  proxy: {
-		  '/api': `http://127.0.0.1:5000`
+		  '/api': `http://127.0.0.1:80`
 	  }
   }
 })

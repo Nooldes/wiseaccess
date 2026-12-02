@@ -1,0 +1,134 @@
+.about-page {
+  padding: 40px 20px 60px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── Description card (right column) ── */
+.about-description-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 28px 28px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+  position: sticky;
+  top: 24px;
+}
+
+.about-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 12px;
+}
+
+.about-body {
+  font-size: 14px;
+  color: #4a5568;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.about-faq-heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 16px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s;
+}
+
+.faq-item--open {
+  border-color: #2d3748;
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a202c;
+  gap: 12px;
+  transition: background 0.15s;
+}
+
+.faq-question:hover {
+  background: #f8f9fa;
+}
+
+.faq-icon {
+  font-size: 18px;
+  font-weight: 400;
+  color: #718096;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.faq-item--open .faq-icon {
+  color: #1a202c;
+}
+
+.faq-answer-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease, padding 0.25s ease;
+  padding: 0 20px;
+}
+
+.faq-item--open .faq-answer-wrapper {
+  max-height: 400px;
+  padding: 0 20px 16px;
+}
+
+.faq-answer {
+  font-size: 14px;
+  color: #4a5568;
+  line-height: 1.7;
+  margin: 0;
+  border-top: 1px solid #edf2f7;
+  padding-top: 14px;
+}
+
+/* ── Responsive: stack on small screens ── */
+@media (max-width: 768px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-description-card {
+    position: static;
+    order: -1; 
+  }
+}

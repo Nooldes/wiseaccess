@@ -8,6 +8,8 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { query } from './db.js';
+import crypto from 'crypto';
+import { DEFAULT_STATE } from "./defaultState.js";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 if (!JWT_SECRET && process.env.NODE_ENV === 'production') {
@@ -22,11 +24,34 @@ const TOKEN_EXPIRY = '24h';
  * @returns {Promise<Object>} The created user record (id and email).
  */
 export async function signup(email, password) {
+  // Detailed format checks
+  if (!email || typeof email !== 'string' || !email.includes('@')) {
+    throw new Error('A valid email address is required.');
+  }
+  if (!password || typeof password !== 'string' || password.length < 6) {
+    throw new Error('Password must be at least 6 characters long.');
+  }
+
   const hashedPassword = await bcrypt.hash(password, 10);
+
   const result = await query(
-    'INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email',
+    `INSERT INTO users (email, password_hash)
+     VALUES ($1, $2)
+     ON CONFLICT (email) DO NOTHING
+     RETURNING id, email`,
     [email, hashedPassword]
   );
+
+  if (result.rowCount === 0) {
+    throw new Error('An account with this email already exists. Please sign in instead.');
+  }
+
+  const userId = result.rows[0].id;
+  await query(
+    `INSERT INTO users_policy(organisation_id, policy_config) VALUES ($1, $2)`,
+    [userId, DEFAULT_STATE.settings]
+  );
+
   return result.rows[0];
 }
 
@@ -82,4 +107,29 @@ export function authenticateToken(req, res, next) {
   } catch (err) {
     return false; // Invalid token
   }
+}
+
+
+// Needs to send organisation ID to, so scans can be separated
+export async function authenticateApiKey(req) {
+  const apiKey = req.headers["x-api-key"];
+  const organisationId = req.headers["x-organisation-id"];
+  const hostname = req.headers["x-hostname"];
+  // May not need organisationID
+
+  if (!organisationId || !apiKey || !Number.isInteger(Number(organisationId)) || typeof apiKey !== "string") {
+    return false;
+  }
+  const hashApiKey = crypto.createHash('sha256').update(apiKey).digest('hex');
+
+  const result = await query(`
+    SELECT id, organisation_id, hostname FROM connected_users 
+    WHERE organisation_id = $1 AND api_key_hash = $2`,
+      [organisationId, hashApiKey]);
+  if (result.rowCount === 0) {
+    return null;
+
+  }
+  return result.rows[0];
+
 }

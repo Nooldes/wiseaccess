@@ -1,0 +1,256 @@
+.issue-cell {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: help;
+}
+
+/* Compact pill that shows the issue count, colour-coded by severity.
+   Sits inside .issue-cell which still triggers the tooltip on hover. */
+.issue-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+    font-family: "Roboto", sans-serif;
+}
+
+.issue-badge-danger {
+    background-color: #f8d7da;
+    border-color: #dc3545;
+    color: #dc3545;
+}
+
+.issue-badge-warning {
+    background-color: #fff3cd;
+    border-color: #ffc107;
+    color: #a47e1a;
+}
+
+.issue-badge-default {
+    background-color: #f1f3f5;
+    border-color: #ced4da;
+    color: #495057;
+}
+
+.issue-tooltip {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    min-width: 240px;
+    max-width: 340px;
+    background-color: #1f2329;
+    color: #f5f6f7;
+    border-radius: 8px;
+    padding: 4px 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    font-family: "Roboto", sans-serif;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    transition: opacity 0.12s ease;
+}
+
+.issue-tooltip-title {
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #9aa3ac;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.issue-tooltip-item {
+    padding: 6px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    word-break: break-word;
+}
+
+.issue-tooltip-item:last-child {
+    border-bottom: none;
+}
+
+.issue-cell:hover .issue-tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.more-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.more-badge-danger {
+    background-color: #f8d7da;
+    border-color: #dc3545;
+    color: #dc3545;
+}
+
+.more-badge-warning {
+    background-color: #fff3cd;
+    border-color: #ffc107;
+    color: #a47e1a;
+}
+
+.more-badge-success {
+    background-color: #d1e7dd;
+    border-color: #198754;
+    color: #198754;
+}
+
+.more-badge-secondary {
+    background-color: #e9ecef;
+    border-color: #ced4da;
+    color: #495057;
+}
+
+.date-filter {
+    position: relative;
+}
+
+.date-filter-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.date-filter-select {
+    padding-left: 36px;
+    font-weight: 500;
+    color: #212529;
+    background-color: #fff;
+    border-color: #ced4da;
+    cursor: pointer;
+}
+
+.date-filter-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.date-filter-select:hover {
+    border-color: #adb5bd;
+}
+
+.cell-status,
+.cell-last-checked {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cell-domain {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cell-status {
+    padding-right: 0.5rem;
+}
+
+.status-card-title {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.25rem;
+}
+.status-card {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+}
+
+.active-summary-card {
+    border-left: 7px solid currentColor;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10);
+}
+
+/* generic lift */
+.status-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.card.border-success:hover::after,
+.card.border-success.active-summary-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(25, 135, 84, 0.14);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.card.border-warning:hover::after,
+.card.border-warning.active-summary-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 193, 7, 0.18);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.card.border-danger:hover::after,
+.card.border-danger.active-summary-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(220, 53, 69, 0.14);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.alert-card {
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.alert-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.alert-domain,
+.alert-description {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.alert-card .d-flex {
+    min-width: 0;
+}
+
+.text-warning-soft {
+    color: #a47e1a;
+}
+

@@ -1,9 +1,9 @@
 {
-  "name": "com.company.tls_agent",
-  "description": "Grabs certificate data",
-  "path": "<REPLACE_WITH_ABSOLUTE_PATH_TO_AGENT_BAT_OR_CJS>",
-  "type": "stdio",
-  "allowed_origins": [
-    "chrome-extension://<REPLACE_WITH_EXTENSION_ID>/"
-  ]
+    "name": "com.company.tls_agent",
+    "description": "Grabs certificate data",
+    "path": "<REPLACE_WITH_ABSOLUTE_PATH_TO_AGENT_BAT_OR_SH>",
+    "type": "stdio",
+    "allowed_origins": [
+        "chrome-extension://fdjdlhdhokechjkojaginddighjbmpoc/"
+    ]
 }

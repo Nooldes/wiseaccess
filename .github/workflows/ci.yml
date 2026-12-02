@@ -10,7 +10,8 @@ name: CI - Extension and Frontend Checks
 on:
   push:
     branches:
-      - tlscertwa1.0.0
+      - master
+      - tlscertwa2.0.0
       - setup/**
       - feat/**
       - fix/**
@@ -23,7 +24,8 @@ on:
       - restructure/**
   pull_request:
     branches:
-      - tlscertwa1.0.0
+      - master
+      - tlscertwa2.0.0
 
 jobs:
   # Extension gate: validates architecture requirement checks (R1-R6).

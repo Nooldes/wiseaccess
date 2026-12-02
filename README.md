@@ -1,131 +1,108 @@
 # WiseAccess
 
-WiseAccess is a TLS certificate monitoring tool for security teams. It uses a browser extension to inspect TLS certificates on organization domains, flagging expired or non-compliant certs in a web dashboard.
+**TLS certificate monitoring tool for security teams.** A browser extension checks TLS certificates on an organisation's domains in the background and flags expired or non-compliant certificates in a central admin dashboard, so employees aren't interrupted.
 
-The tool runs in the background so employees are not interrupted. Scans are collected and sent to the central dashboard for admin review.
+> Portfolio copy of a University of Queensland capstone project. Published with the team's permission.
 
 ![Dashboard screenshot](docs/screenshots/dashboard.png)
- 
+
 ## My Role
 **UI/UX Designer & Frontend Contributor**
- 
+
 - Designed the product's UI and user flows: admin dashboard, login, settings, and the visual system for certificate status categories
 - Created wireframes and high-fidelity mockups in Figma
 - Contributed to the React frontend, implementing parts of settings and dashboard from my designs
 - Worked with the developers to make sure the UI matched the backend API and the extension's scan data
 
+## Design
+| Figma mockup | Final build |
+|---|---|
+| ![](docs/screenshots/figma-dashboard.png) | ![](docs/screenshots/dashboard.png) |
+| ![](docs/screenshots/figma-settings.png) | ![](docs/screenshots/settings.png) |
 
 ## How It Works
-
-1. A **browser extension** runs on employee machines (Chrome, Edge, Brave, Vivaldi).
+1. A **browser extension** (Manifest V3) runs on employee machines (Chrome, Edge, Brave, Vivaldi).
 2. When a monitored domain is visited, a **native messaging host** extracts the TLS certificate.
 3. The certificate is checked against policy (TLS version, expiry, domain matching).
 4. Results are saved locally and synced to the **backend API**.
-5. Admins view reports and manage policies via the **web dashboard**.
+5. Admins review reports and manage policies in the **web dashboard**.
 
-## Getting Started
+## Features
+- Background certificate scanning that doesn't interrupt employees
+- Policy checks for TLS version, expiry, key size and domain match
+- React admin dashboard with categorised reports and recent alerts
+- Admin sign-up and login with JWT and bcrypt
+- Extension clients enrol with per-device API keys (stored hashed)
+- Dockerised dashboard deployed to Azure, with CI on GitHub Actions
 
-### Prerequisites
+## Tech Stack
+| Area | Tech |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Backend | Node.js, PostgreSQL (Azure Flexible Server) |
+| Extension | Chrome Manifest V3, Native Messaging |
+| Auth | JWT, bcrypt, hashed API keys |
+| DevOps | Docker, Azure, GitHub Actions |
+| Design | Figma |
 
-- [Node.js](https://nodejs.org/) >= 18 (v20+ recommended)
-- npm (ships with Node.js)
-- A Chromium-based browser (Chrome, Edge, Brave, or Vivaldi)
-- **Azure Database for PostgreSQL (Flexible Server)**
+## Screenshots
+| Login | Dashboard | Settings |
+|---|---|---|
+| ![](docs/screenshots/login.png) | ![](docs/screenshots/dashboard.png) | ![](docs/screenshots/settings.png) |
 
-### Install dependencies
+## Running Locally
+
+**Prerequisites:** Node.js 18+ (20+ recommended), a Chromium-based browser, and a PostgreSQL database.
 
 ```bash
-npm install
+npm install              # installs extension, web-app and backend workspaces
+npm run dev:web          # start the dashboard
+npm run start:backend    # start the API (needs backend/.env)
 ```
 
-This installs dependencies across all workspaces (extension, web-app, backend).
-
-### Run the dashboard locally
-
-```bash
-npm run dev:web          # Start the frontend dev server
-npm run start:backend    # Start the backend API server (Requires .env file)
-```
-
-#### Backend Setup (.env)
-Create a `.env` file in the `backend/` folder with the following variables:
+`backend/.env`:
 ```env
-DB_HOST=wiseacess-db-ms.postgres.database.azure.com
-DB_USER=wiseadmin
-DB_PASSWORD=YOUR_PASSWORD
+DB_HOST=your-db-host
+DB_USER=your-db-user
+DB_PASSWORD=your-db-password
 DB_NAME=postgres
 DB_PORT=5432
 DB_SSL=true
+JWT_SECRET=your-random-secret
 ```
 
-3. Click **Load unpacked** and select the `extension/` directory
+**Load the extension:** open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and select `extension/`.
 
-### Configure Native Messaging (Local Testing)
+**Register the native host:** in `native-host/agent/`, run `./register.ps1` (Windows, PowerShell as admin) or `./register.sh` (Mac/Linux), then restart the browser.
 
-Before the extension can scan certificates, you must register the native host on your machine. We have provided a script to automate this:
+**Admin account:** create one on the dashboard's sign-up page, then log in.
 
-1. **Windows Users:**
-   - Open PowerShell (as Administrator).
-   - Navigate to `native-host/agent/`.
-   - Run: `./register.ps1`
-   - Restart Chrome.
-
-2. **Mac/Linux Users:**
-   - Open Terminal.
-   - Navigate to `native-host/agent/`.
-   - Run: `./register.sh`
-   - Restart your browser.
-
-### Authentication & Security
-The dashboard is secured using **JWT (JSON Web Tokens)** and **bcrypt** password hashing.
-
-**Default Admin Credentials (Local Testing):**
-- **Email:** `admin@wiseaccess.com`
-- **Password:** set your own via the signup endpoint
-
-To secure your installation, add a `JWT_SECRET` to your `backend/.env` file.
-
-### Run quality checks
-
+**Quality checks:**
 ```bash
-npm run test:extension   # Extension architecture verification (R1-R6)
-npm run lint:web         # Lint the dashboard frontend
-npm run build:web        # Build the frontend for production
+npm run test:extension   # extension architecture verification
+npm run lint:web         # lint the dashboard
+npm run build:web        # production build
 ```
 
 ## Repository Layout
-
 ```
-extension/       Browser extension (Manifest V3)
-web-app/         React/Vite admin dashboard (deployed via Docker)
-backend/         Node.js API serving dashboard state
-native-host/     OS-level TLS certificate extraction agent
-docs/            Project documentation
+extension/     Browser extension (Manifest V3)
+web-app/       React/Vite admin dashboard (deployed via Docker)
+backend/       Node.js API
+native-host/   OS-level TLS certificate extraction agent
+docs/          Architecture, deployment and configuration docs
 ```
-
-## Deployment
-
-The web dashboard is containerised and deployed to **Azure** via Docker. See [docs/deployment.md](docs/deployment.md) for build instructions, Azure setup, and troubleshooting.
 
 ## Documentation
-
-| Document | Description |
-|----------|-------------|
-| [Architecture](docs/architecture.md) | System design, project structure, and requirements coverage |
-| [Deployment](docs/deployment.md) | Docker guide, Azure deployment, and CI pipeline |
-| [Configuration](docs/config-files.md) | Detailed configuration file reference for all components |
-| [Project Status](docs/project-status.md) | Current delivery status, pending work, and known gaps |
-
-## Branch Strategy
-
-- **Base branch:** `tlscertwa1.0.0`
-- **Working branches:** `featurename/tlscertwa1.0.0`
-- One issue and one PR per scoped change, CI green before merge
+- [Architecture](docs/architecture.md)
+- [Deployment](docs/deployment.md)
+- [Configuration](docs/config-files.md)
+- [Project Status](docs/project-status.md)
 
 ## Team
-
 Millennium · Kenan · Rison · Tarik · Kai · Odara · Jiong
 
-## License
+**Kenan (Nooldes):** UI/UX design, frontend
 
+## License
 [MIT](LICENSE)

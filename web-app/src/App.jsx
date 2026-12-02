@@ -1,5 +1,5 @@
 /**
- * @file App.jsx
+ * @file App.jsxass
  * @description Top-level shell for the dashboard frontend.
  *
  * Responsibilities:
@@ -16,36 +16,100 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Dashboard from './features/dashboard/Dashboard';
 import Settings from './features/settings/Settings';
 import Navbar from './components/layout/Navbar';
-import LoginView from './features/auth/LoginView';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import Devices from './features/devices/Devices';
+import AuthView from './features/auth/AuthView';
+import Support from './features/support/Support';
+import Report from './features/report/Report';
+
+const ProtectedRoute = ({ children }) => {
+  const { user } = useAuth();
+  return user ? children : <Navigate to="/login" replace />;
+};
+
+const CatchAll = () => {
+  const { user } = useAuth();
+  return <Navigate to={user ? '/' : '/login'} replace />;
+};
 
 const AppContent = () => {
-  const { user, loading } = useAuth();
+  const { loading } = useAuth();
 
   if (loading) {
     return <div className="loading-screen">Loading WiseAccess...</div>;
   }
 
-  if (!user) {
-    return <LoginView />;
-  }
-
   const navLinks = [
     { path: '/', text: 'Home' },
-    { path: '/settings', text: 'Settings' }
+    { path: '/devices', text: 'Devices' },
+    { path: '/report', text: 'Report' },
+    { path: '/settings', text: 'Settings' },
+
   ];
 
   return (
-    <div>
-      <Navbar brandText="Dashboard" navLinks={navLinks} />
-      <div className="main-content">
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </div>
-    </div>
+    <Routes>
+      <Route path="/login" element={<AuthView />} />
+
+      <Route
+        path="/support"
+        element={
+          <ProtectedRoute>
+            <Navbar brandText="WiseAccess" navLinks={navLinks} />
+            <div className="main-content">
+              <Support />
+            </div>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <Navbar brandText="WiseAccess" navLinks={navLinks} />
+            <div className="main-content">
+              <Dashboard />
+            </div>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/devices"
+        element={
+          <ProtectedRoute>
+            <Navbar brandText="WiseAccess" navLinks={navLinks} />
+            <div className="main-content">
+              <Devices />
+            </div>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/report"
+        element={
+          <ProtectedRoute>
+            <Navbar brandText="WiseAccess" navLinks={navLinks} />
+            <div className="main-content">
+              <Report />
+            </div>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/settings"
+        element={
+          <ProtectedRoute>
+            <Navbar brandText="WiseAccess" navLinks={navLinks} />
+            <div className="main-content">
+              <Settings />
+            </div>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route path="*" element={<CatchAll />} />
+    </Routes>
   );
 };
 

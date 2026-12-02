@@ -7,7 +7,7 @@
  *   and operator settings.
  * - Keep the seed data contract aligned with the frontend's expected field
  *   names so later backend replacement does not require UI shape changes.
- * 
+ *
  * Data note:
  * These values are illustrative development records intended to make the local
  * dashboard functional before real extension data is synced via
@@ -15,24 +15,31 @@
  */
 export const DEFAULT_STATE = Object.freeze({
   settings: {
-    // The active policy label shown by the dashboard and settings screen.  
-    policyProfile: "strict",
-    // Minimum accepted TLS version reflected in the policy snapshot card.	
-    minimumTlsVersion: "TLS 1.2",
-    // Threshold used by the UI to describe near-expiry certificates.
-    expiringSoonDays: 30,
-    // Seed a small monitored-domain list so the demo settings screen and the
-    // dashboard policy snapshot show meaningful values immediately.
-    organizationDomains: [
-      "wiseaccess.internal",
-      "portal.wiseaccess.internal",
-      "vpn.wiseaccess.internal"
-    ],
-	// Optional future-facing preference: this is not required for TLS inspection
-	// itself, but could support a later popup or alert flow if that route is chosen.
-    notificationsEnabled: true,
-    // Refresh interval displayed by the UI and editable from the settings page.	
-    autoRefreshSeconds: 60
+    // Profile key - must match one of the keys in POLICY_PROFILES on the
+    // dashboard (currently "modern", "intermediate", "legacy"). The user-facing
+    // label is set in Settings.jsx; this is just the internal identifier.
+    policyProfile: "intermediate",
+    organisationDomains: [],
+
+    // Expiry ranges, however only warning days is currently the only configurable one. Allowing changes for others
+    // possibly in future development.
+    warningDays: 30,
+    severeDays: 13,
+    urgentDays: 3,
+    // Allow certificates that chain to themselves (typical for internal PKIs).
+    allowSelfSigned: false,
+    // Minimum acceptable negotiated TLS version. Values: "TLSv1.2", "TLSv1.3".
+    minTlsVersion: "TLSv1.2",
+    // Minimum acceptable RSA modulus length in bits.
+    minRsaKeySize: 2048,
+    // Cipher suite substrings that should be flagged when negotiated.
+    deprecatedCipherSuites: ["RC4", "3DES", "DES", "MD5", "NULL", "EXPORT"],
+  },
+  persistentSettings: {
+    // Server-side enforced defaults that overwrite any client-supplied values
+    deprecatedHashingAlgorithms: ["md2", "md5", "sha1", "sha-1"],
+    maxReportSize: 1,
+
   },
   // Seed only a small set of representative findings. This keeps the demo
   // readable while still exercising the three dashboard status categories. 

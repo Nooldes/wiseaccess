@@ -9,6 +9,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import './LoginView.css';
+import { useNavigate } from 'react-router-dom';
 
 const LoginView = () => {
   const [email, setEmail] = useState('');
@@ -16,6 +17,7 @@ const LoginView = () => {
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { login } = useAuth();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,6 +35,7 @@ const LoginView = () => {
 
       if (response.ok) {
         login(data.token, data.user);
+        navigate('/')
       } else {
         setError(data.error || 'Login failed. Please check your credentials.');
       }

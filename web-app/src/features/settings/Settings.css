@@ -1,0 +1,65 @@
+
+.tooltip-wrap {
+    position: relative;
+    display: inline-block;
+    margin-left: 6px;
+    line-height: 1;
+}
+
+.tooltip-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid black;
+    color: black;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: help;
+    user-select: none;
+}
+
+.tooltip-bubble {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    min-width: 200px;
+    max-width: 280px;
+    background-color: #1f2329;
+    color: #f5f6f7;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    font-weight: 400;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    white-space: normal;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    transition: opacity 0.12s ease;
+}
+
+/* Small arrow pointing down to the icon */
+.tooltip-bubble::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #1f2329;
+}
+
+.tooltip-wrap:hover .tooltip-bubble,
+.tooltip-wrap:focus-within .tooltip-bubble {
+    visibility: visible;
+    opacity: 1;
+}

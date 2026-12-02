@@ -44,3 +44,6 @@ Thumbs.db
 
 # Local workflow/tooling helpers
 .agent/
+
+# Native host local files (machine-specific)
+native-host/agent/user_config.json

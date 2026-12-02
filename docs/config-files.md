@@ -17,6 +17,7 @@ This guide details the core configuration files for the WiseAccess monorepo.
 | :--- | :--- |
 | `extension/manifest.json` | The Chrome Extension contract. Defines permissions (storage, nativeMessaging) and background scripts. |
 | `native-host/agent/com.company.tls_agent.json` | The Native Messaging manifest. Tells the browser how to find and launch the extraction agent. |
+| `native-host/agent/user_config.json` | Stores the API Key, Azure URL, and Enrolment Token for device registration. |
 | `scripts/bundle-sensor.js` | **Enterprise Bundler.** Automatically injects the Cloud URL and Extension ID into the sensor files for distribution. |
 
 ## 3. Sub-Packages
