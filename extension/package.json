@@ -1,0 +1,16 @@
+{
+  "name": "tlscertwa-extension",
+  "version": "1.0.0",
+  "description": "WiseAccess TLS Certificate Checker - Chromium Extension",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node tests/run-requirements.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "license": "MIT"
+}

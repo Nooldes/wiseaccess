@@ -1,0 +1,24 @@
+{
+  "name": "tlscertwa",
+  "version": "1.0.0",
+  "description": "WiseAccess TLS Certificate Checker - Project Monorepo",
+  "private": true,
+  "workspaces": [
+    "extension",
+    "web-app",
+    "backend"
+  ],
+  "scripts": {
+    "test": "npm run test:extension",
+    "test:extension": "npm --prefix extension test",
+    "lint:web": "npm --prefix web-app run lint",
+    "build:web": "npm --prefix web-app run build",
+    "dev:web": "npm --prefix web-app run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "start:backend": "npm --prefix backend run start"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

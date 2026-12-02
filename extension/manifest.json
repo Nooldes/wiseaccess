@@ -1,0 +1,32 @@
+{
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsMrLE324MsWl3Y0rDGknkQ80DUzY4Xqcm88ZNFghx9oUTZa4tFLGbv4OYpFQFxciLuEjIgq90Qr+D64k8LqApIQx4y/GcsSQ8hBIdPejLXJ8CoY07PCGrwfhyZVD9NDs+EPrV3KUqclWbTfFqvANO56I4a/xJp28SGVf0JWjVQGQ3Z9vkvZUWjxgoUnpLoTI7fISRVIjctZhF7S6qEkMxv4vdmzpJwpl6aSeLAIBB929qDNhuAmCR3Q5rpnA0t8Eo+2qyHI+m1ERcipHOtIHV73sG658PkSbpp2m0wMpVAkLK26SnfjTp83GO1uuAGOJ5Pq9DjX9ssBRThKFFtQPRwIDAQAB",
+  "manifest_version": 3,
+  "name": "WiseAccess TLS Certificate Checker",
+  "version": "1.0.0",
+  "description": "Detects non-compliant TLS certificates for IT/Security Enterprise Teams through distributed sensing among Enterprise employees.",
+  "permissions": ["storage", "webNavigation", "nativeMessaging", "notifications", "tabs", "activeTab", "scripting"],
+  "host_permissions": ["https://*/*", "http://127.0.0.1/*", "http://localhost/*"],
+  "background": {
+    "service_worker": "src/background/service_worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "_TODO_Integration": "Replace placeholder icon paths with official 16/48/128 png assets",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "content_scripts": [{
+    "matches": ["https://*/*"],
+    "js": ["src/content/content.js"],
+    "run_at": "document_idle"
+  }],
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  }
+}

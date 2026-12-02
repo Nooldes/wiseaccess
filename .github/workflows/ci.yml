@@ -1,0 +1,119 @@
+name: CI - Extension and Frontend Checks
+
+# Workflow design summary:
+# - Keep extension requirement verification independent from frontend build quality.
+# - Let each job fail independently so contributors can identify ownership quickly.
+# - Preserve root-level command contracts (npm run test:extension, lint:web, build:web)
+#   so local verification and CI behaviour stay aligned.
+
+# Run on base branch and standard working branch prefixes used by this repo.
+on:
+  push:
+    branches:
+      - tlscertwa1.0.0
+      - setup/**
+      - feat/**
+      - fix/**
+      - chore/**
+      - refactor/**
+      - docs/**
+      - test/**
+      - ci/**
+      - frontend/**
+      - restructure/**
+  pull_request:
+    branches:
+      - tlscertwa1.0.0
+
+jobs:
+  # Extension gate: validates architecture requirement checks (R1-R6).
+  # Node 18 is used here to match extension package engine expectations.
+  extension-requirements:
+    name: Extension R1-R6 Requirement Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js 18
+        uses: actions/setup-node@v6
+        with:
+          node-version: "18"
+
+      - name: Run extension requirement suite
+        run: npm run test:extension
+
+  # Frontend gate: validates lint and production build for dashboard app.
+  # Node 20 aligns with the current web-app toolchain and Vite build baseline.
+  web-app-quality:
+    name: Web App Lint and Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+
+      - name: Install web-app dependencies
+        run: npm --prefix web-app install
+
+      - name: Lint web-app
+        run: npm run lint:web
+
+      - name: Build web-app
+        run: npm run build:web
+
+  # Backend gate: validates backend API server can start successfully.
+  # Timeout used to prevent the long-running server from blocking CI.
+  backend-startup:
+    name: Backend Startup Smoke Test
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+
+      - name: Install backend dependencies
+        run: npm --prefix backend install
+
+      - name: Verify backend starts
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: postgres
+          DB_PASSWORD: password
+          DB_NAME: postgres
+          DB_SSL: false
+          JWT_SECRET: ci-test-secret-123
+          PORT: 5000
+          CI: true
+        run: |
+          timeout 15 npm --prefix backend run start &
+          sleep 5
+          curl -sf http://127.0.0.1:5000/api/dashboard || exit 1
+          kill %1 2>/dev/null || true

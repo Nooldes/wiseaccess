@@ -1,0 +1,11 @@
+# Dependency and build folders are recreated inside Docker build stages.
+node_modules
+dist
+build
+
+# Repository metadata is not required in the image build context.
+.git
+.gitignore
+
+# Dockerfile itself does not need to be copied into the image filesystem.
+Dockerfile
