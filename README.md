@@ -4,7 +4,7 @@
 
 > Portfolio copy of a University of Queensland capstone project. Published with the team's permission.
 
-![Dashboard screenshot](docs/screenshots/dashboard.png)
+![Dashboard screenshot](docs/screenshots/dashboard_live.png)
 
 ## My Role
 **UI/UX Designer & Frontend Contributor**
@@ -15,10 +15,21 @@
 - Worked with the developers to make sure the UI matched the backend API and the extension's scan data
 
 ## Design
-| Figma mockup | Final build |
+Figma designs alongside the final build.
+
+**Dashboard**
+| Figma: summary cards | Figma: certificate table | Final build |
+|---|---|---|
+| ![](docs/screenshots/dashboard_design_cards.png) | ![](docs/screenshots/dashboard_design_table.png) | ![](docs/screenshots/dashboard_live.png) |
+
+**Connected devices**
+| Figma | Final build |
 |---|---|
-| ![](docs/screenshots/figma-dashboard.png) | ![](docs/screenshots/dashboard.png) |
-| ![](docs/screenshots/figma-settings.png) | ![](docs/screenshots/settings.png) |
+| ![](docs/screenshots/connected_devices_design.png) | ![](docs/screenshots/connected_devices_live.png) |
+
+**Website certificate card**
+
+![](docs/screenshots/website_card_design.png)
 
 ## How It Works
 1. A **browser extension** (Manifest V3) runs on employee machines (Chrome, Edge, Brave, Vivaldi).
@@ -46,9 +57,9 @@
 | Design | Figma |
 
 ## Screenshots
-| Login | Dashboard | Settings |
+| Dashboard | Settings | Connected devices |
 |---|---|---|
-| ![](docs/screenshots/login.png) | ![](docs/screenshots/dashboard.png) | ![](docs/screenshots/settings.png) |
+| ![](docs/screenshots/dashboard_live.png) | ![](docs/screenshots/settings_live.png) | ![](docs/screenshots/connected_devices_live.png) |
 
 ## Running Locally
 
